@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chill Makers - AC & Fridge Service</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#0ea5e9",
+              "primary-dark": "#0284c7",
+              secondary: "#f59e0b",
+              "secondary-dark": "#d97706",
+              dark: "#0f172a",
+              "dark-light": "#1e293b",
+            },
+            fontFamily: {
+              sans: ["Segoe UI", "Tahoma", "Geneva", "Verdana", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      .nav-link.active {
+        color: #0ea5e9;
+      }
+      .testimonial-card {
+        display: none;
+      }
+      .testimonial-card.active {
+        display: block;
+      }
+      #backToTop {
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          opacity 0.3s,
+          visibility 0.3s;
+      }
+      #backToTop.show {
+        opacity: 1;
+        visibility: visible;
+      }
+    </style>
+  </head>
+  <body class="font-sans text-gray-800 bg-gray-50">
+    <!-- Header / Navigation -->
+    <header
+      class="fixed top-0 left-0 w-full bg-white/95 backdrop-blur shadow-md z-50"
+    >
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16"
+      >
+        <div class="flex items-center gap-2">
+          <i class="fas fa-snowflake text-3xl text-primary"></i>
+          <h1 class="text-xl font-bold text-dark">Chill Makers</h1>
+        </div>
+        <nav class="hidden md:flex" id="navMenu">
+          <ul class="flex gap-6">
+            <li>
+              <a
+                href="#home"
+                class="nav-link active font-medium transition-colors hover:text-primary"
+                >Home</a
+              >
+            </li>
+            <li>
+              <a
+                href="#services"
+                class="nav-link font-medium transition-colors hover:text-primary"
+                >Services</a
+              >
+            </li>
+            <li>
+              <a
+                href="#technicians"
+                class="nav-link font-medium transition-colors hover:text-primary"
+                >Technicians</a
+              >
+            </li>
+            <li>
+              <a
+                href="#about"
+                class="nav-link font-medium transition-colors hover:text-primary"
+                >About</a
+              >
+            </li>
+            <li>
+              <a
+                href="#testimonials"
+                class="nav-link font-medium transition-colors hover:text-primary"
+                >Testimonials</a
+              >
+            </li>
+            <li>
+              <a
+                href="#contact"
+                class="nav-link font-medium transition-colors hover:text-primary"
+                >Contact</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <!-- Mobile Hamburger -->
+        <button
+          id="hamburger"
+          class="md:hidden flex flex-col gap-1.5 p-2"
+          aria-label="Toggle menu"
+        >
+          <span class="block w-6 h-0.5 bg-dark transition-transform"></span>
+          <span class="block w-6 h-0.5 bg-dark transition-opacity"></span>
+          <span class="block w-6 h-0.5 bg-dark transition-transform"></span>
+        </button>
+      </div>
+      <!-- Mobile Menu -->
+      <div id="mobileMenu" class="md:hidden hidden bg-white border-t shadow-lg">
+        <ul class="flex flex-col">
+          <li>
+            <a
+              href="#home"
+              class="block px-6 py-3 hover:bg-gray-100 font-medium"
+              >Home</a
+            >
+          </li>
+          <li>
+            <a
+              href="#services"
+              class="block px-6 py-3 hover:bg-gray-100 font-medium"
+              >Services</a
+            >
+          </li>
+          <li>
+            <a
+              href="#technicians"
+              class="block px-6 py-3 hover:bg-gray-100 font-medium"
+              >Technicians</a
+            >
+          </li>
+          <li>
+            <a
+              href="#about"
+              class="block px-6 py-3 hover:bg-gray-100 font-medium"
+              >About</a
+            >
+          </li>
+          <!-- <li><a href="#testimonials" class="block px-6 py-3 hover:bg-gray-100 font-medium">Testimonials</a></li> -->
+          <li>
+            <a
+              href="#contact"
+              class="block px-6 py-3 hover:bg-gray-100 font-medium"
+              >Contact</a
+            >
+          </li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+<section
+  id="home"
+  class="relative min-h-screen flex items-center justify-center bg-cover bg-center"
+  style='background-image: url("https://images.pexels.com/photos/4792509/pexels-photo-4792509.jpeg?auto=compress&cs=tinysrgb&w=1600");'
+>
+      <div class="absolute inset-0 bg-dark/60"></div>
+      <div class="relative z-10 text-center text-white px-4 max-w-3xl">
+        <h2 class="text-4xl md:text-5xl font-bold mb-4 leading-tight">
+          Your Trusted AC & Refrigerator Service
+        </h2>
+        <p class="text-lg md:text-xl mb-8 text-gray-200">
+          Fast, reliable, and affordable repair & maintenance for all brands.
+          Same-day service available!
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#contact"
+            class="inline-block bg-primary hover:bg-primary-dark text-white font-semibold px-8 py-3 rounded-lg transition-colors shadow-lg"
+            >Book Now</a
+          >
+          <a
+            href="#services"
+            class="inline-block bg-white text-dark font-semibold px-8 py-3 rounded-lg hover:bg-gray-100 transition-colors shadow-lg"
+            >Our Services</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 md:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold text-dark">Our Services</h2>
+          <p class="text-gray-600 mt-2 text-lg">
+            We cover everything from installation to emergency repairs
+          </p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div
+            class="bg-gray-50 rounded-xl p-8 text-center shadow hover:shadow-lg transition-shadow border border-gray-100"
+          >
+            <i class="fas fa-wind text-4xl text-primary mb-4"></i>
+            <h3 class="text-xl font-bold mb-2">AC Installation</h3>
+            <p class="text-gray-600">
+              Professional installation of split, window, and central AC units
+              by certified technicians.
+            </p>
+          </div>
+          <div
+            class="bg-gray-50 rounded-xl p-8 text-center shadow hover:shadow-lg transition-shadow border border-gray-100"
+          >
+            <i class="fas fa-tools text-4xl text-primary mb-4"></i>
+            <h3 class="text-xl font-bold mb-2">AC Repair</h3>
+            <p class="text-gray-600">
+              Expert diagnosis and repair for all AC issues – gas refill,
+              compressor, fan motor, and more.
+            </p>
+          </div>
+          <div
+            class="bg-gray-50 rounded-xl p-8 text-center shadow hover:shadow-lg transition-shadow border border-gray-100"
+          >
+            <i class="fas fa-broom text-4xl text-primary mb-4"></i>
+            <h3 class="text-xl font-bold mb-2">AC Servicing</h3>
+            <p class="text-gray-600">
+              Deep cleaning, filter replacement, coil cleaning, and preventive
+              maintenance to boost efficiency.
+            </p>
+          </div>
+          <div
+            class="bg-gray-50 rounded-xl p-8 text-center shadow hover:shadow-lg transition-shadow border border-gray-100"
+          >
+            <i class="fas fa-thermometer-half text-4xl text-primary mb-4"></i>
+            <h3 class="text-xl font-bold mb-2">Fridge Repair</h3>
+            <p class="text-gray-600">
+              Fix cooling issues, thermostat problems, gas leaks, compressor
+              failures, and unusual noises.
+            </p>
+          </div>
+          <div
+            class="bg-gray-50 rounded-xl p-8 text-center shadow hover:shadow-lg transition-shadow border border-gray-100"
+          >
+            <i class="fas fa-icicles text-4xl text-primary mb-4"></i>
+            <h3 class="text-xl font-bold mb-2">Fridge Gas Refill</h3>
+            <p class="text-gray-600">
+              Eco-friendly refrigerant gas refill for all types of refrigerators
+              – single door, double door, side-by-side.
+            </p>
+          </div>
+          <div
+            class="bg-gray-50 rounded-xl p-8 text-center shadow hover:shadow-lg transition-shadow border border-gray-100"
+          >
+            <i class="fas fa-shield-alt text-4xl text-primary mb-4"></i>
+            <h3 class="text-xl font-bold mb-2">AMC Plans</h3>
+            <p class="text-gray-600">
+              Annual Maintenance Contracts to keep your AC and fridge running
+              smoothly all year round.
+            </p>
+          </div>
+          <!-- Washing Machine Service -->
+          <div
+            class="bg-gray-50 rounded-xl p-8 text-center shadow hover:shadow-lg transition-shadow border border-gray-100"
+          >
+            <i class="fas fa-soap text-4xl text-primary mb-4"></i>
+            <h3 class="text-xl font-bold mb-2">Washing Machine Service</h3>
+            <p class="text-gray-600">
+              Expert repair and servicing for all washing machine brands – front load, top load, semi-automatic, and fully automatic.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technician Contact Section -->
+    <section id="technicians" class="py-16 md:py-24 bg-gray-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold text-dark">Our Technicians</h2>
+          <p class="text-gray-600 mt-2 text-lg">
+            Reach out to our expert technicians directly for quick service
+          </p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Technician 1 -->
+          <div class="bg-white rounded-xl p-6 text-center shadow hover:shadow-lg transition-shadow border border-gray-100">
+            <div class="w-20 h-20 mx-auto rounded-full bg-primary/10 flex items-center justify-center mb-4">
+              <i class="fas fa-user-tie text-3xl text-primary"></i>
+            </div>
+            <h3 class="text-xl font-bold text-dark">Anandraj R</h3>
+            <p class="text-primary font-medium text-sm mb-3">AC & Fridge Specialist</p>
+            <p class="text-gray-600 text-sm mb-4">10+ years experience in AC installation, repair, and fridge servicing.</p>
+            <a href="tel:+919876543210" class="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white px-5 py-2.5 rounded-lg transition-colors text-sm font-semibold">
+              <i class="fab fa-whatsapp"></i> +91 9976868415
+            </a>
+          </div>
+           <!-- Technician 2 -->
+            <div class="bg-white rounded-xl p-6 text-center shadow hover:shadow-lg transition-shadow border border-gray-100">
+            <div class="w-20 h-20 mx-auto rounded-full bg-primary/10 flex items-center justify-center mb-4">
+              <i class="fas fa-user-tie text-3xl text-primary"></i>
+            </div>
+            <h3 class="text-xl font-bold text-dark">Pushparaj R</h3>
+            <p class="text-primary font-medium text-sm mb-3">Washing Machine Specialist</p>
+            <p class="text-gray-600 text-sm mb-4">Expert in washing machine repair, drum cleaning, motor replacement, and servicing.</p>
+            <a href="tel:+919876543215" class="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white px-5 py-2.5 rounded-lg transition-colors text-sm font-semibold">
+              <i class="fab fa-whatsapp"></i> +91 98765 43215
+            </a>
+          </div>
+         
+              <!-- Technician 3 -->
+          <div class="bg-white rounded-xl p-6 text-center shadow hover:shadow-lg transition-shadow border border-gray-100">
+            <div class="w-20 h-20 mx-auto rounded-full bg-primary/10 flex items-center justify-center mb-4">
+              <i class="fas fa-user-tie text-3xl text-primary"></i>
+            </div>
+            <h3 class="text-xl font-bold text-dark">Madhan V</h3>
+            <p class="text-primary font-medium text-sm mb-3">Washing Machine Specialist</p>
+            <p class="text-gray-600 text-sm mb-4">Expert in washing machine repair, drum cleaning, motor replacement, and servicing.</p>
+            <a href="tel:+919876543215" class="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white px-5 py-2.5 rounded-lg transition-colors text-sm font-semibold">
+              <i class="fab fa-whatsapp"></i> +91 98765 43215
+            </a>
+          </div>
+        
+               <!-- Technician 4 -->
+          <div class="bg-white rounded-xl p-6 text-center shadow hover:shadow-lg transition-shadow border border-gray-100">
+            <div class="w-20 h-20 mx-auto rounded-full bg-primary/10 flex items-center justify-center mb-4">
+              <i class="fas fa-user-tie text-3xl text-primary"></i>
+            </div>
+            <h3 class="text-xl font-bold text-dark">Subash B</h3>
+            <p class="text-primary font-medium text-sm mb-3">Fridge Repair Expert</p>
+            <p class="text-gray-600 text-sm mb-4">Specializes in fridge thermostat, cooling issues, and side-by-side refrigerator repair.</p>
+            <a href="tel:+919876543214" class="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white px-5 py-2.5 rounded-lg transition-colors text-sm font-semibold">
+              <i class="fab fa-whatsapp"></i> +91 98765 43214
+            </a>
+          </div>
+           <!-- Technician 5 -->
+          <div class="bg-white rounded-xl p-6 text-center shadow hover:shadow-lg transition-shadow border border-gray-100">
+            <div class="w-20 h-20 mx-auto rounded-full bg-primary/10 flex items-center justify-center mb-4">
+              <i class="fas fa-user-tie text-3xl text-primary"></i>
+            </div>
+            <h3 class="text-xl font-bold text-dark">Jeevanraj A</h3>
+            <p class="text-primary font-medium text-sm mb-3">Fridge & Washing Machine Expert</p>
+            <p class="text-gray-600 text-sm mb-4">Expert in fridge gas refill, compressor repair, and washing machine servicing.</p>
+            <a href="tel:+919876543212" class="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white px-5 py-2.5 rounded-lg transition-colors text-sm font-semibold">
+              <i class="fab fa-whatsapp"></i> +91 98765 43212
+            </a>
+          </div>
+             <!-- Technician 6 -->
+          <div class="bg-white rounded-xl p-6 text-center shadow hover:shadow-lg transition-shadow border border-gray-100">
+            <div class="w-20 h-20 mx-auto rounded-full bg-primary/10 flex items-center justify-center mb-4">
+              <i class="fas fa-user-tie text-3xl text-primary"></i>
+            </div>
+            <h3 class="text-xl font-bold text-dark">Sibiraj A</h3>
+            <p class="text-primary font-medium text-sm mb-3">AC Installation Expert</p>
+            <p class="text-gray-600 text-sm mb-4">Specializes in split AC, window AC, and central AC installation & repair.</p>
+            <a href="tel:+919876543211" class="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white px-5 py-2.5 rounded-lg transition-colors text-sm font-semibold">
+              <i class="fab fa-whatsapp"></i> +91 98765 43211
+            </a>
+          </div>
+        
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-16 md:py-24 bg-dark">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold text-white">
+            Why Choose Chill Makers?
+          </h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div class="text-center text-white">
+            <i class="fas fa-clock text-4xl text-secondary mb-4"></i>
+            <h4 class="text-xl font-bold mb-2">Same-Day Service</h4>
+            <p class="text-gray-300">We respond within hours, not days.</p>
+          </div>
+          <div class="text-center text-white">
+            <i class="fas fa-certificate text-4xl text-secondary mb-4"></i>
+            <h4 class="text-xl font-bold mb-2">Certified Technicians</h4>
+            <p class="text-gray-300">Trained & experienced professionals.</p>
+          </div>
+          <div class="text-center text-white">
+            <i class="fas fa-tag text-4xl text-secondary mb-4"></i>
+            <h4 class="text-xl font-bold mb-2">Transparent Pricing</h4>
+            <p class="text-gray-300">No hidden charges – you know upfront.</p>
+          </div>
+          <div class="text-center text-white">
+            <i class="fas fa-handshake text-4xl text-secondary mb-4"></i>
+            <h4 class="text-xl font-bold mb-2">100% Satisfaction</h4>
+            <p class="text-gray-300">
+              We guarantee quality work.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 md:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div class="rounded-xl overflow-hidden shadow-lg">
+            <img
+              src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=600&auto=format&fit=crop"
+              alt="Technician repairing AC"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <div>
+            <h2 class="text-3xl md:text-4xl font-bold text-dark mb-6">
+              About Chill Makers
+            </h2>
+            <p class="text-gray-600 mb-4 leading-relaxed">
+              With over 10 years of experience, Chill Makers has been the go-to
+              service provider for AC and refrigerator repair, installation, and
+              maintenance. We take pride in our prompt service, skilled
+              technicians, and affordable rates.
+            </p>
+            <p class="text-gray-600 mb-6 leading-relaxed">
+              We service all major brands including LG, Samsung, Voltas, Daikin,
+              Blue Star, Whirlpool, Godrej, and more. Our team is equipped with
+              the latest tools and genuine spare parts to ensure long-lasting
+              repairs.
+            </p>
+            <ul class="space-y-3">
+              <li class="flex items-center gap-3 text-gray-700">
+                <i class="fas fa-check-circle text-primary text-lg"></i> 5000+
+                Happy Customers
+              </li>
+              <li class="flex items-center gap-3 text-gray-700">
+                <i class="fas fa-check-circle text-primary text-lg"></i> 10+
+                Years of Experience
+              </li>
+              <li class="flex items-center gap-3 text-gray-700">
+                <i class="fas fa-check-circle text-primary text-lg"></i> 20+
+                Brands Serviced
+              </li>
+              <li class="flex items-center gap-3 text-gray-700">
+                <i class="fas fa-check-circle text-primary text-lg"></i>
+                15-Minute Response Time
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+ 
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-dark mb-12">What Our Customers Say</h2>
+            <div id="testimonialSlider" class="relative">
+                <div class="testimonial-card active">
+                    <div class="flex justify-center gap-1 text-secondary mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-lg text-gray-700 italic mb-6 max-w-2xl mx-auto">"My AC stopped working in the middle of summer. Chill Makers sent a technician within an hour and fixed it perfectly. Highly recommended!"</p>
+                    <h4 class="font-bold text-dark">— Arun.K</h4>
+                </div>
+                <div class="testimonial-card">
+                    <div class="flex justify-center gap-1 text-secondary mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-lg text-gray-700 italic mb-6 max-w-2xl mx-auto">"Great service for my refrigerator. The technician was knowledgeable and fixed the cooling issue quickly. Affordable pricing too!"</p>
+                    <h4 class="font-bold text-dark">— Sakthi.k</h4>
+                </div>
+                <div class="testimonial-card">
+                    <div class="flex justify-center gap-1 text-secondary mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="text-lg text-gray-700 italic mb-6 max-w-2xl mx-auto">"I've been using their AMC service for 2 years now. Regular maintenance has saved me from costly repairs. Trustworthy team!"</p>
+                    <h4 class="font-bold text-dark">— Ajithkumar.k</h4>
+                </div>
+            </div>
+            <div class="flex items-center justify-center gap-6 mt-8">
+                <button id="prevBtn" class="bg-white border border-gray-300 rounded-full p-3 hover:bg-gray-100 transition-colors shadow"><i class="fas fa-chevron-left text-gray-600"></i></button>
+                <div class="flex gap-2" id="dots">
+                    <span class="dot inline-block w-3 h-3 rounded-full bg-primary cursor-pointer" data-index="0"></span>
+                    <span class="dot inline-block w-3 h-3 rounded-full bg-gray-300 cursor-pointer" data-index="1"></span>
+                    <span class="dot inline-block w-3 h-3 rounded-full bg-gray-300 cursor-pointer" data-index="2"></span>
+                </div>
+                <button id="nextBtn" class="bg-white border border-gray-300 rounded-full p-3 hover:bg-gray-100 transition-colors shadow"><i class="fas fa-chevron-right text-gray-600"></i></button>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 md:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold text-dark">Get In Touch</h2>
+          <p class="text-gray-600 mt-2 text-lg">
+            Call us or fill the form – we'll get back to you ASAP
+          </p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+          <div class="space-y-8">
+            <div class="flex items-start gap-4">
+              <i class="fas fa-phone-alt text-2xl text-primary mt-1"></i>
+              <div>
+                <h4 class="font-bold text-dark">Phone</h4>
+                <p>
+                  <a
+                    href="tel:+919976868415"
+                    class="text-gray-600 hover:text-primary transition-colors"
+                    >+91 9976868415</a
+                  ><br>
+                    <a
+                    href="tel:+919876543210"
+                    class="text-gray-600 hover:text-primary transition-colors"
+                    >+91 8667293364</a
+                  >
+                </p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <i class="fas fa-envelope text-2xl text-primary mt-1"></i>
+              <div>
+                <h4 class="font-bold text-dark">Email</h4>
+                <p>
+                  <a
+                    href="mailto:info@chillmaker.com"
+                    class="text-gray-600 hover:text-primary transition-colors"
+                    >info@chillmaker.com</a
+                  >
+                </p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <i class="fas fa-map-marker-alt text-2xl text-primary mt-1"></i>
+              <div>
+                <h4 class="font-bold text-dark">Address</h4>
+                <p class="text-gray-600">
+                  Chill Maker Service 17-A Rcc Shop, Near Spa
+                  Silks, Neyveli Main Road, Vadalur, Tamil Nadu
+
+                  <br />Cuddalore-607303,
+                </p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <i class="fas fa-clock text-2xl text-primary mt-1"></i>
+              <div>
+                <h4 class="font-bold text-dark">Working Hours</h4>
+                <p class="text-gray-600">
+                  Mon - Sat: 8:00 AM - 9:00 PM<br />Sun: 10:00 AM - 6:00 PM
+                </p>
+              </div>
+            </div>
+          </div>
+          <form
+            id="contactForm"
+            class="bg-gray-50 rounded-xl p-8 shadow space-y-5 border border-gray-100"
+          >
+            <input
+              type="text"
+              placeholder="Your Name"
+              required
+              class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+            />
+            <input
+              type="tel"
+              placeholder="Phone Number"
+              required
+              class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+            />
+            <input
+              type="email"
+              placeholder="Email Address"
+              class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
+            />
+            <select
+              required
+              class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition bg-white"
+            >
+              <option value="">Select Service</option>
+              <option value="ac-repair">AC Repair</option>
+              <option value="ac-install">AC Installation</option>
+              <option value="ac-service">AC Servicing</option>
+              <option value="fridge-repair">Fridge Repair</option>
+              <option value="fridge-gas">Fridge Gas Refill</option>
+              <option value="washing-machine">Washing Machine Service</option>
+              <option value="amc">AMC Plan</option>
+              <option value="other">Other</option>
+            </select>
+            <textarea
+              placeholder="Describe your issue..."
+              rows="4"
+              class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition resize-none"
+            ></textarea>
+            <button
+              type="submit"
+              class="w-full bg-primary hover:bg-primary-dark text-white font-semibold px-8 py-3 rounded-lg transition-colors shadow-lg flex items-center justify-center gap-2"
+            >
+              <i class="fas fa-paper-plane"></i> Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div>
+            <div class="flex items-center gap-2 mb-4">
+              <i class="fas fa-snowflake text-2xl text-primary"></i>
+              <h3 class="text-xl font-bold">Chill Makers</h3>
+            </div>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Your trusted partner for AC and refrigerator repair, installation,
+              and maintenance services.
+            </p>
+          </div>
+          <div>
+            <h4 class="font-bold mb-4">Quick Links</h4>
+            <ul class="space-y-2 text-sm text-gray-400">
+              <li>
+                <a href="#home" class="hover:text-primary transition-colors"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a href="#services" class="hover:text-primary transition-colors"
+                  >Services</a
+                >
+              </li>
+              <li>
+                <a href="#technicians" class="hover:text-primary transition-colors"
+                  >Technicians</a
+                >
+              </li>
+              <li>
+                <a href="#about" class="hover:text-primary transition-colors"
+                  >About Us</a
+                >
+              </li>
+              <li>
+                <a href="#contact" class="hover:text-primary transition-colors"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-bold mb-4">Services</h4>
+            <ul class="space-y-2 text-sm text-gray-400">
+              <li>
+                <a href="#services" class="hover:text-primary transition-colors"
+                  >AC Repair</a
+                >
+              </li>
+              <li>
+                <a href="#services" class="hover:text-primary transition-colors"
+                  >AC Installation</a
+                >
+              </li>
+              <li>
+                <a href="#services" class="hover:text-primary transition-colors"
+                  >Fridge Repair</a
+                >
+              </li>
+              <li>
+                <a href="#services" class="hover:text-primary transition-colors"
+                  >Washing Machine</a
+                >
+              </li>
+              <li>
+                <a href="#services" class="hover:text-primary transition-colors"
+                  >AMC Plans</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-bold mb-4">Follow Us</h4>
+            <div class="flex gap-4">
+              <!-- <a
+                href="#"
+                class="w-10 h-10 flex items-center justify-center rounded-full bg-dark-light hover:bg-primary transition-colors"
+                ><i class="fab fa-facebook-f"></i
+              ></a>
+              <a
+                href="#"
+                class="w-10 h-10 flex items-center justify-center rounded-full bg-dark-light hover:bg-primary transition-colors"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a
+                href="#"
+                class="w-10 h-10 flex items-center justify-center rounded-full bg-dark-light hover:bg-primary transition-colors"
+                ><i class="fab fa-youtube"></i
+              ></a> -->
+              <a
+                href="#"
+                class="w-10 h-10 flex items-center justify-center rounded-full bg-dark-light hover:bg-primary transition-colors"
+                ><i class="fab fa-whatsapp"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+        <div
+          class="border-t border-gray-700 mt-8 pt-8 text-center text-sm text-gray-500"
+        >
+          <p>&copy; 2026 Chill Makers. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button
+      id="backToTop"
+      class="fixed bottom-6 right-6 w-12 h-12 flex items-center justify-center bg-primary hover:bg-primary-dark text-white rounded-full shadow-lg transition-colors z-50"
+      title="Back to Top"
+    >
+      <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+  </body>
+</html>
